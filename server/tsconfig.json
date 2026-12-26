@@ -7,6 +7,8 @@
     "outDir": "./dist",
     "types": ["node"],
     "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "forceConsistentCasingInFileNames": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "sourceMap": true
