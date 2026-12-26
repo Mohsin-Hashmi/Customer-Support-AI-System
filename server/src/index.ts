@@ -1,15 +1,17 @@
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
+import mongoose from "mongoose";
 import { connectDatabase } from "./config/connection-db.js";
 import { env } from "./config/env.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
+import { authRoutes } from "./routes/auth.routes.js";
 import type { Request, Response } from "express";
 
 const app = express();
 
 app.use(helmet());
-app.use(cors({ origin: env.CORS_ORIGIN }));
+app.use(cors({ origin: env.CORS_ORIGIN, credentials: true }));
 app.use(express.json());
 
 app.get("/", (_request: Request, response: Response) => {
@@ -17,8 +19,17 @@ app.get("/", (_request: Request, response: Response) => {
 });
 
 app.get("/health", (_request: Request, response: Response) => {
-  response.json({ status: "ok", message: "Customer Support API is healthy" });
+  const databaseConnected = mongoose.connection.readyState === 1;
+
+  response.status(databaseConnected ? 200 : 503).json({
+    status: databaseConnected ? "ok" : "unavailable",
+    dependencies: {
+      database: databaseConnected ? "connected" : "unavailable",
+    },
+  });
 });
+
+app.use("/api/v1/auth", authRoutes);
 
 app.use(errorMiddleware);
 

@@ -10,8 +10,8 @@ Driving example: "I bought premium but my account shows free." The agent searche
 Purpose: learning and portfolio, possibly a SaaS later. Demo tenant: "TaskFlow", invented data only.
 
 ## 2. Current status (update after each step)
-- [ ] Step 1: API skeleton, env validation, error handling, health check, MongoDB Atlas (environment validation complete; error handling and MongoDB Atlas verification remain)
-- [ ] Step 2: organizations, users, signup, login, tenant isolation, OpenAPI
+- [x] Step 1: API skeleton, env validation, error handling, health check, MongoDB Atlas
+- [ ] Step 2: organizations, users, signup, login, tenant isolation, OpenAPI (models and auth endpoints implemented; OpenAPI deferred; tenant isolation verification remains)
 - [ ] Step 3: document upload and background ingestion
 - [ ] Step 4: retrieval, citations, evaluation questions
 - [ ] Step 5: chat API, streaming, conversation memory
@@ -92,7 +92,7 @@ When an endpoint changes, update the Zod schema and OpenAPI in the same change.
 Ticket status: open, pending_approval, waiting_customer, in_progress, resolved, closed.
 
 ## 8. Auth and tenant isolation (never break)
-- Staff: JWT in an httpOnly cookie. Passwords hashed with argon2 or bcrypt.
+- Staff: JWT in an httpOnly cookie. Passwords hashed with bcrypt.
 - Widget: short-lived token signed by the host application, carrying the customer ID.
 - `orgId` comes only from the verified token, never from body, query or model output.
 - Every database and vector query filters by `orgId`.

@@ -11,5 +11,6 @@ export const envSchema = z.object({
     .refine((value) => /^mongodb(?:\+srv)?:\/\//.test(value), {
       message: "MONGODB_URI must start with mongodb:// or mongodb+srv://",
     }),
+  JWT_SECRET: z.string().min(32),
   CORS_ORIGIN: z.string().url().default("http://localhost:3000"),
 });
