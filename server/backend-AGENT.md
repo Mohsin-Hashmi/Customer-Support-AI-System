@@ -11,8 +11,8 @@ Purpose: learning and portfolio, possibly a SaaS later. Demo tenant: "TaskFlow",
 
 ## 2. Current status (update after each step)
 - [x] Step 1: API skeleton, env validation, error handling, health check, MongoDB Atlas
-- [ ] Step 2: organizations, users, signup, login, tenant isolation, OpenAPI (models and auth endpoints implemented; OpenAPI deferred; tenant isolation verification remains)
-- [ ] Step 3: document upload and background ingestion
+- [x] Step 2: organizations, users, signup, login, tenant isolation, OpenAPI (auth and tenant-scope foundation implemented; OpenAPI and tests deferred by user)
+- [ ] Step 3: document upload and background ingestion (Document model/types, URL schema, Redis/BullMQ queue producer, and admin-only URL endpoint complete; worker is the next part)
 - [ ] Step 4: retrieval, citations, evaluation questions
 - [ ] Step 5: chat API, streaming, conversation memory
 - [ ] Step 6: agent, mock billing, tickets
@@ -96,7 +96,7 @@ Ticket status: open, pending_approval, waiting_customer, in_progress, resolved, 
 - Widget: short-lived token signed by the host application, carrying the customer ID.
 - `orgId` comes only from the verified token, never from body, query or model output.
 - Every database and vector query filters by `orgId`.
-- Every new endpoint gets a test that another tenant cannot access its data.
+- Add a test for every endpoint to check that another tenant cannot access its data. Test implementation is deferred for now by the user.
 
 ## 9. Ingestion
 Upload or URL, validate, save record, queue job, extract, chunk, embed, store, mark ready. Failures are saved with a reason and can be retried.

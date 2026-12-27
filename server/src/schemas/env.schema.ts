@@ -13,4 +13,5 @@ export const envSchema = z.object({
     }),
   JWT_SECRET: z.string().min(32),
   CORS_ORIGIN: z.string().url().default("http://localhost:3000"),
+  REDIS_URL: z.url({ protocol: /^rediss?$/ }),
 });
