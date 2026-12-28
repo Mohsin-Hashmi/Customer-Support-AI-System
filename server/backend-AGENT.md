@@ -12,7 +12,7 @@ Purpose: learning and portfolio, possibly a SaaS later. Demo tenant: "TaskFlow",
 ## 2. Current status (update after each step)
 - [x] Step 1: API skeleton, env validation, error handling, health check, MongoDB Atlas
 - [x] Step 2: organizations, users, signup, login, tenant isolation, OpenAPI (auth and tenant-scope foundation implemented; OpenAPI and tests deferred by user)
-- [ ] Step 3: document upload and background ingestion (Document model/types, URL schema, Redis/BullMQ queue producer, and admin-only URL endpoint complete; worker is the next part)
+- [ ] Step 3: document upload and background ingestion (Document model/types, URL schema, Redis/BullMQ queue producer, admin-only URL endpoint, worker queue consumer, and `processing` status transition complete; actual processing and final statuses are next)
 - [ ] Step 4: retrieval, citations, evaluation questions
 - [ ] Step 5: chat API, streaming, conversation memory
 - [ ] Step 6: agent, mock billing, tickets
@@ -104,6 +104,18 @@ Upload or URL, validate, save record, queue job, extract, chunk, embed, store, m
 - URLs: http or https only; block private and internal addresses, including after redirects
 - Chunks of about 500-800 tokens, 10-15% overlap, split on headings
 
+### Ingestion stages (complete one stage at a time)
+- [x] 1. Accept a URL and create a queued document record.
+- [x] 2. Add a BullMQ job containing document ID, organization ID, and version.
+- [x] 3. Start a worker, receive the job, and mark the matching document `processing`.
+- [ ] 4. Safely fetch the URL and extract readable text.
+- [ ] 5. Split extracted text into heading-aware chunks with overlap.
+- [ ] 6. Create dense and sparse embeddings for each chunk.
+- [ ] 7. Store vectors and tenant-scoped metadata in Qdrant.
+- [ ] 8. Mark successful documents `ready`; save failures and retry transient errors.
+
+Do not implement later stages early. Update this checklist only after the current stage is implemented and reviewed.
+
 ## 10. Retrieval
 One Qdrant collection `kb_chunks`, dense and sparse vectors. Payload: orgId, documentId, title, section, text. Changing the embedding model requires re-indexing.
 
@@ -127,8 +139,10 @@ Correct source in top 5: 85%+. Supported replies: 90%+. Draft within 15 s (95th 
 ## 14. Commands
 ```
 npm run dev         start the API (run inside server/)
+npm run worker:dev  start the BullMQ worker (run in a second terminal)
+npm run check       run typecheck and lint
 npm run typecheck   check types
 ```
 
 ## 15. How to work with me
-I am learning. Explain the plan first, make one small change at a time, say why, and tell me how to test it. Ask before adding a dependency or changing architecture. Never commit `.env`.
+I am learning and want to understand how to implement the system myself. Explain one stage before changing code, implement only that stage, and explain what I learned and how to verify it. Do not bundle later stages into the same change. After a stage is complete, stop so I can review and push it to GitHub; provide a suitable commit message. Do not commit or push for me. Ask before adding a dependency or changing architecture. Never commit `.env`.

@@ -8,8 +8,10 @@
   "main": "index.js",
   "scripts": {
     "dev": "node --env-file=.env --import tsx src/index.ts",
+    "worker:dev": "node --env-file=.env --import tsx src/document-worker.ts",
     "build": "tsc",
     "start": "node --env-file=.env dist/index.js",
+    "worker": "node --env-file=.env dist/document-worker.js",
     "test": "echo \"Automated tests are deferred for now.\"",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
